@@ -60,4 +60,6 @@ jobs:
       - run: rustup update stable --no-self-update && rustup component add clippy
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
       - run: cargo build --release
+      # ipstack 1.0.1's build script copies wintun.dll here; since Rust 1.100 clippy doesn't create it.
+      - run: mkdir -Force target/debug/examples
       - run: cargo clippy -- -D warnings
